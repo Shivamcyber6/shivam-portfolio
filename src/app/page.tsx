@@ -7,7 +7,7 @@ import CopyEmail from "@/components/CopyEmail";
 import Terminal from "@/components/Terminal";
 import CommandPalette, { PaletteButton } from "@/components/CommandPalette";
 import GitHubSection, { GitHubSkeleton } from "@/components/GitHubSection";
-import { Spotlight, TypedRoles } from "@/components/Fx";
+import { RevealOnScroll, Spotlight, TypedRoles } from "@/components/Fx";
 
 // The portrait and about pictures live in /public (cropped WebP); until they're added, a placeholder shows.
 const hasImage = (file: string) => existsSync(path.join(process.cwd(), "public", file));
@@ -60,6 +60,7 @@ export default function Home() {
   return (
     <>
       <Spotlight />
+      <RevealOnScroll />
       <nav className="nav" aria-label="Main">
         <div className="wrap">
           <a className="logo" href="#top" aria-label="Home">
@@ -119,7 +120,7 @@ export default function Home() {
 
         <section className="section" id="about" aria-labelledby="about-h">
           <div className="wrap about">
-            <div className="about-img reveal">
+            <div className="about-img reveal left">
               <div className="halo" aria-hidden="true" />
               {aboutPic ? <img src={aboutPic} alt={`${profile.name} working on a laptop`} /> : <div className="ph" aria-hidden="true">💻</div>}
               <div className="float-card fc1"><b>99.9%</b><span>uptime on AWS</span></div>
@@ -127,7 +128,7 @@ export default function Home() {
             </div>
             <div>
               <SecHead id="about-h" n="01" kicker="About me" title="Code, AI and" accent="craft." />
-              <div className="reveal">
+              <div className="reveal right" style={{ ["--d" as string]: "120ms" }}>
                 {profile.intro.map((t) => <p className="body" key={t}>{t}</p>)}
                 <p className="body">Based in {profile.location}. Open to remote roles, or on-site in {profile.openTo.replace(/^Remote,\s*/, "")}.</p>
                 <div className="pills">
@@ -144,8 +145,8 @@ export default function Home() {
           <div className="wrap">
             <SecHead id="skills-h" n="02" kicker="What I work with" title="My" accent="toolkit." />
             <div className="bento">
-              {stack.map((s) => (
-                <div className={`panel tile spot reveal ${s.name === "GenAI" ? "big" : ""} ${s.name === "Cloud & tools" ? "wide" : ""}`} key={s.name}>
+              {stack.map((s, i) => (
+                <div style={{ ["--d" as string]: `${i * 90}ms` }} className={`panel tile spot reveal zoom ${s.name === "GenAI" ? "big" : ""} ${s.name === "Cloud & tools" ? "wide" : ""}`} key={s.name}>
                   <h3>{s.name}</h3>
                   {s.name === "GenAI" && <p className="tile-lead">Where most of my recent work lives: retrieval, embeddings, agents and tool use, shipped in production.</p>}
                   <div className="tags">{s.items.map((t) => <span key={t} className="tag">{t}</span>)}</div>
@@ -159,8 +160,8 @@ export default function Home() {
           <div className="wrap">
             <SecHead id="journey-h" n="03" kicker="Where I've worked" title="Experience &" accent="growth." />
             <div className="timeline">
-              {jobs.map((j) => (
-                <article className="panel step spot reveal" id={j.id} key={j.id}>
+              {jobs.map((j, i) => (
+                <article style={{ ["--d" as string]: `${i * 120}ms` }} className="panel step spot reveal right" id={j.id} key={j.id}>
                   <div className="row">
                     <h3>{j.title} <span className="at">@ {j.company}</span></h3>
                     <span className="when">{j.from} – {j.to}</span>
@@ -182,15 +183,15 @@ export default function Home() {
                 const [a, b] = art[p.id] ?? ["#2b3bd1", "#7b8cff"];
                 const host = p.live ? new URL(p.live).host.replace(/^www\./, "") : "github.com/Shivamcyber6";
                 return (
-                  <article className={`proj reveal ${i % 2 ? "flip" : ""}`} id={p.id} key={p.id}>
-                    <div className="window spot" style={{ ["--a" as string]: a, ["--b" as string]: b }}>
+                  <article className={`proj ${i % 2 ? "flip" : ""}`} id={p.id} key={p.id}>
+                    <div className={`window spot reveal ${i % 2 ? "right" : "left"}`} style={{ ["--a" as string]: a, ["--b" as string]: b }}>
                       <div className="chrome" aria-hidden="true"><i /><i /><i /><span>{host}</span></div>
                       <div className="screen">
                         <span className="pname">{p.name}</span>
                         <span className="ptags" aria-hidden="true">{p.tags.slice(0, 3).join("  ·  ")}</span>
                       </div>
                     </div>
-                    <div className="pbody">
+                    <div className={`pbody reveal ${i % 2 ? "left" : "right"}`} style={{ ["--d" as string]: "150ms" }}>
                       <span className="when">{String(i + 1).padStart(2, "0")} · {p.year}</span>
                       <h3>{p.name}</h3>
                       <p>{p.summary}</p>
@@ -213,7 +214,7 @@ export default function Home() {
         <section className="section" id="ask" aria-labelledby="ask-h">
           <div className="wrap">
             <SecHead id="ask-h" n="05" kicker="Talk to my resume" title="Ask my" accent="AI assistant." aside={<p>It finds the facts in my resume that match your question and answers from them, with links to the source. Built with retrieval and the Gemini API.</p>} />
-            <AskAI />
+            <div className="reveal"><AskAI /></div>
           </div>
         </section>
 
@@ -221,13 +222,13 @@ export default function Home() {
           <div className="wrap">
             <SecHead id="research-h" n="06" kicker="Beyond the code" title="Research &" accent="recognition." />
             <div className="research">
-              <div className="panel pub spot reveal">
+              <div className="panel pub spot reveal left">
                 <span className="tagline">✓ Accepted · peer-reviewed · presented</span>
                 <q>{publication.title}</q>
                 <p>{publication.authors}</p>
                 <p>{publication.venue} · {publication.date}</p>
               </div>
-              <div className="panel reveal">
+              <div className="panel reveal right" style={{ ["--d" as string]: "120ms" }}>
                 <ul className="list">
                   <li><h3>Education</h3></li>
                   <li><span><b style={{ color: "#fff", fontWeight: 600 }}>{education.degree}</b><br />{education.school} · {education.detail}</span><span className="when">{education.years}</span></li>
@@ -242,22 +243,24 @@ export default function Home() {
         <section className="section" id="github" aria-labelledby="github-h">
           <div className="wrap">
             <SecHead id="github-h" n="07" kicker="Live from GitHub" title="Open source" accent="activity." />
-            <Suspense fallback={<GitHubSkeleton />}>
-              <GitHubSection />
-            </Suspense>
+            <div className="reveal">
+              <Suspense fallback={<GitHubSkeleton />}>
+                <GitHubSection />
+              </Suspense>
+            </div>
           </div>
         </section>
 
         <section className="section alt" id="terminal" aria-labelledby="terminal-h">
           <div className="wrap">
             <SecHead id="terminal-h" n="08" kicker="For the curious" title="Try the" accent="terminal." aside={<p>Type <span className="mono">help</span>, or ask it something in plain English and the AI assistant answers.</p>} />
-            <Terminal />
+            <div className="reveal zoom"><Terminal /></div>
           </div>
         </section>
 
         <section className="section" id="contact" aria-labelledby="contact-h">
           <div className="wrap">
-            <div className="panel contact spot reveal">
+            <div className="panel contact spot reveal zoom">
               <div className="aurora soft" aria-hidden="true"><i /><i /></div>
               <p className="kicker">Let&apos;s connect</p>
               <h2 className="h2 big" id="contact-h">Let&apos;s build something <span className="grad">great.</span></h2>

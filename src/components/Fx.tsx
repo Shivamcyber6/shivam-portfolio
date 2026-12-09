@@ -48,3 +48,37 @@ export function Spotlight() {
   }, []);
   return null;
 }
+
+/**
+ * Scroll animations: every .reveal element starts hidden (only once JS runs, so content never stays hidden
+ * without it) and animates in when it enters the viewport. Afterwards the classes are removed so hover
+ * effects keep their own quick transitions.
+ */
+export function RevealOnScroll() {
+  useEffect(() => {
+    const root = document.documentElement;
+    const els = Array.from(document.querySelectorAll<HTMLElement>(".reveal"));
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    root.classList.add("js-reveal");
+    const done = (el: HTMLElement) => {
+      el.classList.remove("reveal", "in", "left", "right", "zoom");
+      el.style.removeProperty("--d");
+    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          const el = e.target as HTMLElement;
+          el.classList.add("in");
+          io.unobserve(el);
+          const delay = parseFloat(getComputedStyle(el).getPropertyValue("--d")) || 0;
+          setTimeout(() => done(el), 1000 + delay);
+        }
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+  return null;
+}

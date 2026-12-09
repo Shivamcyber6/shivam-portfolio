@@ -110,8 +110,8 @@ a { color: inherit; text-underline-offset: 3px; }
 .portrait .ph { position: absolute; inset: 14%; border-radius: 50%; display: grid; place-items: center; font: 600 clamp(80px, 12vw, 140px) var(--serif); color: #fff; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .chip-o { position: absolute; z-index: 2; padding: 7px 14px; border-radius: 999px; font: 600 13px var(--font-geist-mono), monospace; color: #fff; background: color-mix(in srgb, #121a2e 75%, transparent); border: 1px solid var(--accent-line); backdrop-filter: blur(8px); box-shadow: 0 10px 30px -12px #000; animation: bob 6s ease-in-out infinite; white-space: nowrap; }
-.o0 { top: 12%; left: -2%; } .o1 { top: 6%; right: 6%; animation-delay: -1s; } .o2 { top: 48%; right: -4%; animation-delay: -2s; }
-.o3 { bottom: 22%; left: -6%; animation-delay: -3s; } .o4 { bottom: 8%; right: 2%; animation-delay: -4s; } .o5 { top: 40%; left: -8%; animation-delay: -5s; }
+.o0 { top: 12%; left: -2%; } .o1 { top: 6%; right: 6%; } .o2 { top: 48%; right: -4%; }
+.o3 { bottom: 22%; left: -6%; } .o4 { bottom: 8%; right: 2%; } .o5 { top: 40%; left: -8%; }
 @keyframes bob { 50% { transform: translateY(-10px); } }
 .spark { position: absolute; color: var(--cyan); animation: twinkle 3s ease-in-out infinite; z-index: 2; }
 .spark svg { display: block; }
@@ -298,11 +298,29 @@ a { color: inherit; text-underline-offset: 3px; }
 .footer .links a { color: #fff; text-decoration: none; }
 .footer .links a:hover { color: var(--cyan); }
 
-/* scroll reveal: progressive enhancement, no JS */
-@supports (animation-timeline: view()) {
-  .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 30%; }
-  @keyframes rise { from { opacity: 0; transform: translateY(40px); } }
-}
+/* scroll reveal: elements hide only once JS has started (html.js-reveal), then animate in on view */
+html.js-reveal .reveal { opacity: 0; transform: translateY(56px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); will-change: opacity, transform; }
+html.js-reveal .reveal.left { transform: translateX(-90px); }
+html.js-reveal .reveal.right { transform: translateX(90px); }
+html.js-reveal .reveal.zoom { transform: translateY(30px) scale(.92); }
+html.js-reveal .reveal.in { opacity: 1; transform: none; }
+
+/* entrance on page load */
+.hero-text > * { animation: rise-in .9s cubic-bezier(.2,.7,.2,1) both; }
+.hero-text > :nth-child(1) { animation-delay: .05s; }
+.hero-text > :nth-child(2) { animation-delay: .15s; }
+.hero-text > :nth-child(3) { animation-delay: .3s; }
+.hero-text > :nth-child(4) { animation-delay: .42s; }
+.hero-text > :nth-child(5) { animation-delay: .54s; }
+.hero-text > :nth-child(6) { animation-delay: .66s; }
+.portrait { animation: pop-in 1.2s cubic-bezier(.2,.8,.2,1) .2s both; }
+.chip-o { animation: chip-in .6s cubic-bezier(.3,1.4,.5,1) both, bob 6s ease-in-out infinite; }
+.o0 { animation-delay: .8s, 0s; } .o1 { animation-delay: .95s, -1s; } .o2 { animation-delay: 1.1s, -2s; }
+.o3 { animation-delay: 1.25s, -3s; } .o4 { animation-delay: 1.4s, -4s; } .o5 { animation-delay: 1.55s, -5s; }
+.marquee { animation: rise-in 1s ease .8s both; }
+@keyframes rise-in { from { opacity: 0; transform: translateY(40px); } }
+@keyframes pop-in { from { opacity: 0; transform: scale(.82) translateY(30px); } }
+@keyframes chip-in { from { opacity: 0; transform: scale(.4); } }
 
 @media (max-width: 1080px) {
   .nav ul { display: none; }
@@ -342,6 +360,6 @@ a { color: inherit; text-underline-offset: 3px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal, .spark, .live .dot, .avail .dot, .flash, .skeleton, .typing::after, .aurora i, .ring, .chip-o, .float-card, .track, .caret { animation: none !important; }
+  .spark, .live .dot, .avail .dot, .flash, .skeleton, .typing::after, .aurora i, .ring, .chip-o, .float-card, .track, .caret, .hero-text > *, .portrait, .marquee { animation: none !important; }
   .btn:hover, .tile:hover, .proj:hover .window { transform: none; }
 }
