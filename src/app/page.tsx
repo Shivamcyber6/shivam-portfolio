@@ -8,10 +8,10 @@ import Terminal from "@/components/Terminal";
 import CommandPalette, { PaletteButton } from "@/components/CommandPalette";
 import GitHubSection, { GitHubSkeleton } from "@/components/GitHubSection";
 
-// The portrait and about pictures live in /public; until they're added, a styled placeholder shows instead.
+// The portrait and about pictures live in /public (cropped WebP); until they're added, a styled placeholder shows instead.
 const hasImage = (file: string) => existsSync(path.join(process.cwd(), "public", file));
-const portrait = hasImage("avatar.png") ? "/avatar.png" : null;
-const aboutPic = hasImage("about.png") ? "/about.png" : null;
+const portrait = hasImage("avatar.webp") ? "/avatar.webp" : null;
+const aboutPic = hasImage("about.webp") ? "/about.webp" : null;
 
 const [first, ...rest] = profile.name.split(" ");
 const last = rest.join(" ");
