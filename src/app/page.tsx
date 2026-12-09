@@ -18,10 +18,10 @@ const last = rest.join(" ");
 
 // One colour pair per project banner.
 const art: Record<string, [string, string]> = {
-  "proj-portfolio": ["#7b2cbf", "#ee82ee"],
-  "proj-aurastream": ["#3a0ca3", "#4cc9f0"],
-  "proj-clearfeed": ["#9d0208", "#f48c06"],
-  "proj-tempo": ["#5a189a", "#ff7a45"],
+  "proj-portfolio": ["#1e2a78", "#4f5bea"],
+  "proj-aurastream": ["#0f3460", "#1f7a9c"],
+  "proj-clearfeed": ["#143d32", "#2a8a6a"],
+  "proj-tempo": ["#3a1f5c", "#7a4fb8"],
 };
 
 function Spark({ size = 22, style }: { size?: number; style: React.CSSProperties }) {
@@ -162,7 +162,7 @@ export default function Home() {
             </div>
             <div className="projects">
               {projects.map((p) => {
-                const [a, b] = art[p.id] ?? ["#5a189a", "#ee82ee"];
+                const [a, b] = art[p.id] ?? ["#1e2a78", "#4f5bea"];
                 return (
                   <article className="panel proj reveal" id={p.id} key={p.id}>
                     <div className="art" style={{ background: `linear-gradient(135deg, ${a}, ${b})` }}>
