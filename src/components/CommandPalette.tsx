@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { toggleTheme } from "./ThemeToggle";
 import { profile } from "@/lib/data";
 
 type Item = { label: string; hint: string; run: () => void };
@@ -39,7 +38,6 @@ export default function CommandPalette() {
       { label: "Terminal", hint: "section", run: () => go("terminal") },
       { label: "Research & recognition", hint: "section", run: () => go("research") },
       { label: "Contact", hint: "section", run: () => go("contact") },
-      { label: "Switch light / dark theme", hint: "action", run: toggleTheme },
       { label: "Copy email address", hint: "action", run: () => navigator.clipboard?.writeText(profile.email).catch(() => {}) },
       { label: "Open GitHub", hint: "link", run: () => window.open(profile.links.github, "_blank", "noopener") },
       { label: "Open LinkedIn", hint: "link", run: () => window.open(profile.links.linkedin, "_blank", "noopener") },

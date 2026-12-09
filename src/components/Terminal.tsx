@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { toggleTheme } from "./ThemeToggle";
 
 type Line = { text: string; tone?: "dim" | "acc" };
 
@@ -14,7 +13,6 @@ const COMMANDS: Record<string, string[]> = {
     "  experience   where I worked",
     "  research     my paper",
     "  contact      how to reach me",
-    "  theme        switch light / dark",
     "  clear        clear the screen",
     "anything else goes to the AI assistant, e.g. \"has he used aws?\"",
   ],
@@ -51,7 +49,6 @@ export default function Terminal() {
     hIndex.current = -1;
     const key = cmd.toLowerCase().split(/\s+/)[0];
     if (key === "clear") return setLines([]);
-    if (key === "theme") { toggleTheme(); return push({ text: "theme switched." }); }
     if (COMMANDS[key]) return push(...COMMANDS[key].map((text) => ({ text })));
 
     // Not a command: ask the AI assistant.
