@@ -104,7 +104,7 @@ a { color: inherit; text-underline-offset: 3px; }
 .kbd { font: 500 11px var(--font-geist-mono), monospace; border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; color: var(--muted); background: var(--paper); }
 
 .portrait { position: relative; aspect-ratio: 1; width: 100%; max-width: 520px; justify-self: center; }
-.portrait .ring { position: absolute; inset: 9%; border-radius: 50%; background: conic-gradient(from 0deg, #4f5bea, #5ee7ff, #8b5cf6, #4f5bea); animation: spin 14s linear infinite; -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px)); mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px)); opacity: .9; }
+.portrait .orbit-ring { position: absolute; inset: 9%; border-radius: 50%; background: conic-gradient(from 0deg, #4f5bea, #5ee7ff, #8b5cf6, #4f5bea); animation: spin 14s linear infinite; -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px)); mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px)); opacity: .9; }
 .portrait::before { content: ""; position: absolute; inset: 12%; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #2b3bd1aa, #0d1530 70%); }
 .portrait img { position: absolute; left: 8%; right: 8%; bottom: 0; width: 84%; height: 84%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 20px 40px #0008); -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
 .portrait .ph { position: absolute; inset: 14%; border-radius: 50%; display: grid; place-items: center; font: 600 clamp(80px, 12vw, 140px) var(--serif); color: #fff; }
@@ -360,6 +360,6 @@ html.js-reveal .reveal.in { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .spark, .live .dot, .avail .dot, .flash, .skeleton, .typing::after, .aurora i, .ring, .chip-o, .float-card, .track, .caret, .hero-text > *, .portrait, .marquee { animation: none !important; }
+  .spark, .live .dot, .avail .dot, .flash, .skeleton, .typing::after, .aurora i, .orbit-ring, .chip-o, .float-card, .track, .caret, .hero-text > *, .portrait, .marquee { animation: none !important; }
   .btn:hover, .tile:hover, .proj:hover .window { transform: none; }
 }

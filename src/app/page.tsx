@@ -102,7 +102,7 @@ export default function Home() {
             </div>
 
             <div className="portrait">
-              <div className="ring" aria-hidden="true" />
+              <div className="orbit-ring" aria-hidden="true" />
               {portrait ? <img src={portrait} alt={`Illustrated portrait of ${profile.name}`} /> : <div className="ph" aria-hidden="true">SS</div>}
               {orbit.map((t, i) => <span key={t} className={`chip-o o${i}`} aria-hidden="true">{t}</span>)}
               <Spark size={26} style={{ top: "4%", left: "10%" }} />
